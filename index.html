@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>寶可夢冠軍 對戰輔助</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button data-tab="predict" class="active">隊伍預測</button>
+  <button data-tab="battle">對戰建議</button>
+  <button data-tab="lookup">相剋/傷害查詢</button>
+</header>
+<main>
+
+  <section id="tab-predict" class="active">
+    <h2>我方 6 隻</h2>
+    <div class="team-grid" id="myTeamGrid"></div>
+    <h2>對方 6 隻</h2>
+    <div class="team-grid" id="theirTeamGrid"></div>
+    <button class="primary" id="btnPredict">預測對方出招 + 推薦我方 3 選</button>
+    <div id="predictResult"></div>
+  </section>
+
+  <section id="tab-battle">
+    <h2>場上對戰</h2>
+    <div class="battle-cols">
+      <div class="battle-col">
+        <div class="small">我方在場</div>
+        <div class="slot" id="myActiveSlot">
+          <input type="text" placeholder="搜尋我方寶可夢..." id="myActiveInput">
+          <div class="suggestions" id="myActiveSuggest"></div>
+          <div class="picked" id="myActivePicked"></div>
+        </div>
+        <div class="small" style="margin-top:8px">目前 HP%</div>
+        <input type="number" id="myHpPct" value="100" min="1" max="100" style="width:100%">
+        <div id="myApAllocator"></div>
+      </div>
+      <div class="battle-col">
+        <div class="small">對方在場</div>
+        <div class="slot" id="oppActiveSlot">
+          <input type="text" placeholder="搜尋對方寶可夢..." id="oppActiveInput">
+          <div class="suggestions" id="oppActiveSuggest"></div>
+          <div class="picked" id="oppActivePicked"></div>
+        </div>
+        <div class="small" style="margin-top:8px">目前 HP%</div>
+        <input type="number" id="oppHpPct" value="100" min="1" max="100" style="width:100%">
+        <div id="oppApAllocator"></div>
+      </div>
+    </div>
+
+    <h2>我方招式（最多4個，選好我方寶可夢後只會列出牠學得到的招式）</h2>
+    <input type="text" id="moveInput" placeholder="搜尋招式加入..." style="width:100%">
+    <div class="suggestions" id="moveSuggest"></div>
+    <div id="moveList"></div>
+
+    <button class="primary" id="btnBattle">計算建議</button>
+    <div id="battleResult"></div>
+  </section>
+
+  <section id="tab-lookup">
+    <h2>屬性相剋速查</h2>
+    <select id="lookupType"></select>
+    <div id="lookupResult" style="margin-top:12px"></div>
+  </section>
+
+</main>
+
+<script src="js/damage.js"></script>
+<script src="js/predict.js"></script>
+<script src="js/battle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "note": "寶可夢冠軍(Pokemon Champions)手遊的實際數值公式，用皮卡丘(H35-A55-B40-C50-D50-S90)與卡比獸(H160-A110-B65-C65-D110-S30)在官方耐久調整/速度比較工具實測反推，誤差為0。與正牌寶可夢遊戲的EV/IV/等級公式不同，是簡化過的自訂系統。",
+  "hp": {
+    "formula": "HP = 種族值 + 75 + AP",
+    "hasNature": false
+  },
+  "otherStats": {
+    "formula": "數值 = floor((種族值 + 20 + AP) * natureMultiplier)",
+    "appliesTo": ["攻擊", "防禦", "特攻", "特防", "速度"],
+    "natureMultipliers": [0.9, 1.0, 1.1]
+  },
+  "apSystem": {
+    "maxPerStat": 32,
+    "totalPool": 66,
+    "note": "6項共用一個池子，總分配上限66點，每項最多32點，AP直接1:1加成(不像正牌要除以4)"
+  },
+  "verificationSamples": [
+    { "pokemon": "皮卡丘", "stat": "HP", "base": 35, "ap": 0, "result": 110 },
+    { "pokemon": "皮卡丘", "stat": "防禦", "base": 40, "ap": 0, "nature": 1.0, "result": 60 },
+    { "pokemon": "皮卡丘", "stat": "防禦", "base": 40, "ap": 32, "nature": 1.0, "result": 92 },
+    { "pokemon": "皮卡丘", "stat": "防禦", "base": 40, "ap": 32, "nature": 1.1, "result": 101 },
+    { "pokemon": "皮卡丘", "stat": "防禦", "base": 40, "ap": 32, "nature": 0.9, "result": 82 },
+    { "pokemon": "皮卡丘", "stat": "特攻", "base": 50, "ap": 0, "nature": 1.0, "result": 70 },
+    { "pokemon": "卡比獸", "stat": "HP", "base": 160, "ap": 0, "result": 235 },
+    { "pokemon": "卡比獸", "stat": "HP", "base": 160, "ap": 32, "result": 267 },
+    { "pokemon": "卡比獸", "stat": "防禦", "base": 65, "ap": 0, "nature": 1.0, "result": 85 },
+    { "pokemon": "卡比獸", "stat": "特防", "base": 110, "ap": 0, "nature": 1.0, "result": 130 },
+    { "pokemon": "皮卡丘", "stat": "速度", "base": 90, "ap": 32, "nature": 1.1, "result": 156 }
+  ]
+}
